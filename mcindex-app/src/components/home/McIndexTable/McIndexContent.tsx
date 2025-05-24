@@ -195,7 +195,7 @@ export default function McIndexContent({
 
       <TabsContent value="map">
         <MapView 
-          countryProductData={countryProductDataForView} // Pass enhanced data if MapView needs global prices
+          countryProductData={countryProductDataForView}
           timePeriodLabels={timePeriodLabels} 
           selectedTimePeriod={selectedTimePeriod} 
         />
