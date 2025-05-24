@@ -13,6 +13,7 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 import { useProduct } from "@/contexts/ProductContext";
+import { useCurrency } from "@/contexts/CurrencyContext";
 
 interface ProductOption {
   id: string;
@@ -22,6 +23,7 @@ interface ProductOption {
 
 function ComparisonSelector() {
   const { selectedProductId, setSelectedProductId } = useProduct();
+  const { selectedCurrency } = useCurrency();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const { 
@@ -110,7 +112,7 @@ function ComparisonSelector() {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        across different countries (in USD)
+        across different countries (in {selectedCurrency.code})
       </p>
     );
   };
